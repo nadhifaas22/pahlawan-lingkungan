@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Pahlawan Lingkungan 🌿</title>
+
+  <!-- ============================================================
+       FONT: Nunito (bulat, ramah anak) + Baloo 2 (judul playful)
+       ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS VARIABLES — Palet warna cerah ramah anak
+       ============================================================ */
+    :root {
+      --green-dark:   #2d7a3a;
+      --green-main:   #4caf50;
+      --green-light:  #a5d6a7;
+      --green-pale:   #e8f5e9;
+      --sky:          #29b6f6;
+      --sky-light:    #e1f5fe;
+      --earth:        #8d6e63;
+      --earth-light:  #efebe9;
+      --sun:          #ffca28;
+      --sun-dark:     #f9a825;
+      --coral:        #ef5350;
+      --coral-light:  #ffebee;
+      --purple:       #7e57c2;
+      --purple-light: #ede7f6;
+      --white:        #ffffff;
+      --bg:           #f0faf1;
+      --text:         #1b3a22;
+      --text-soft:    #4a6550;
+      --radius-lg:    20px;
+      --radius-xl:    32px;
+      --shadow:       0 8px 32px rgba(45,122,58,0.13);
+      --shadow-sm:    0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       BACKGROUND DEKORATIF — daun & lingkaran melayang
+       ============================================================ */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(76,175,80,0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(41,182,246,0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(255,202,40,0.05) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ============================================================
+       PROGRESS BAR — progres belajar di atas halaman
+       ============================================================ */
+    #progress-bar-wrap {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: rgba(255,255,255,0.5);
+      z-index: 1000;
+    }
+    #progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-main), var(--sky));
+      width: 0%;
+      transition: width 0.5s ease;
+      border-radius: 0 3px 3px 0;
+    }
+
+    /* ============================================================
+       HALAMAN WRAPPER — semua section disimpan di sini
+       ============================================================ */
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      position: relative;
+      z-index: 1;
+      animation: fadeIn 0.4s ease;
+    }
+    .page.active { display: flex; flex-direction: column; align-items: center; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       CARD — kartu konten utama
+       ============================================================ */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 32px 28px;
+      width: 100%;
+      max-width: 680px;
+      margin-top: 24px;
+    }
+
+    /* ============================================================
+       TOMBOL — beragam gaya
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover  { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.18); }
+    .btn:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green-main), var(--green-dark));
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(76,175,80,0.4);
+    }
+    .btn-sky {
+      background: linear-gradient(135deg, var(--sky), #0288d1);
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(41,182,246,0.4);
+    }
+    .btn-sun {
+      background: linear-gradient(135deg, var(--sun), var(--sun-dark));
+      color: var(--text);
+      box-shadow: 0 4px 16px rgba(255,202,40,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2.5px solid var(--green-main);
+      color: var(--green-dark);
+    }
+    .btn-sm { padding: 10px 22px; font-size: 0.9rem; }
+
+    /* ============================================================
+       TIPOGRAFI JUDUL
+       ============================================================ */
+    .page-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 800;
+      color: var(--green-dark);
+      text-align: center;
+      line-height: 1.2;
+    }
+    .page-subtitle {
+      font-size: 1rem;
+      color: var(--text-soft);
+      text-align: center;
+      margin-top: 6px;
+    }
+    .section-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* ============================================================
+       BADGE LABEL ORGANIK / ANORGANIK
+       ============================================================ */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .badge-organic   { background: var(--green-pale);  color: var(--green-dark); }
+    .badge-inorganic { background: var(--sky-light);   color: #01579b; }
+
+    /* ================================================================
+       ═══════════════════════════════════════════════════════════════
+       HALAMAN 1: BERANDA
+       ═══════════════════════════════════════════════════════════════
+       ================================================================ */
+    #page-home {
+      justify-content: center;
+      gap: 0;
+    }
+
+    /* Hero ilustrasi SVG bumi + karakter */
+    .hero-scene {
+      font-size: clamp(80px, 18vw, 140px);
+      text-align: center;
+      line-height: 1;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.12));
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-12px); }
+    }
+
+    .hero-deco {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      font-size: 2rem;
+      margin: 12px 0;
+      animation: spin-slow 6s linear infinite;
+    }
+    @keyframes spin-slow {
+      from { letter-spacing: 16px; }
+      to   { letter-spacing: 16px; } /* hold, keeps emoji stable */
+    }
+
+    .home-tagline {
+      background: linear-gradient(135deg, var(--green-main), var(--sky));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .home-features {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px 0 28px;
+    }
+    .home-feature-pill {
+      background: var(--white);
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      color: var(--text-soft);
+    }
+
+    /* ================================================================
+       ═══════════════════════════════════════════════════════════════
+       HALAMAN 2: MATERI
+       ═══════════════════════════════════════════════════════════════
+       ================================================================ */
+
+    /* Dua kotak materi side-by-side */
+    .materi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    @media (max-width: 500px) {
+      .materi-grid { grid-template-columns: 1fr; }
+    }
+
+    .materi-box {
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .materi-box.organic   { background: var(--green-pale);  border: 2px solid var(--green-light); }
+    .materi-box.inorganic { background: var(--sky-light);   border: 2px solid #81d4fa; }
+
+    .materi-icon { font-size: 2.4rem; margin-bottom: 8px; }
+
+    .materi-box h3 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .materi-box.organic   h3 { color: var(--green-dark); }
+    .materi-box.inorganic h3 { color: #01579b; }
+
+    .materi-box p {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    /* Daftar contoh sampah */
+    .example-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .example-list li {
+      background: var(--white);
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .organic   .example-list li { color: var(--green-dark); }
+    .inorganic .example-list li { color: #0277bd; }
+
+    /* Fakta menarik */
+    .fun-fact {
+      background: linear-gradient(135deg, var(--sun), #ffe082);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .fun-fact .icon { font-size: 1.8rem; flex-shrink: 0; }
+    .fun-fact p { font-size: 0.88rem; font-weight: 600; color: #4a3000; line-height: 1.5; }
+
+    /* ================================================================
+       ═══════════════════════════════════════════════════════════════
+       HALAMAN 3: GAME EDUKASI
+       ═══════════════════════════════════════════════════════════════
+       ================================================================ */
+
+    /* Header skor game */
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 14px 22px;
+      width: 100%;
+      max-width: 680px;
+      margin-top: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .score-badge {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+    .question-counter {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    /* Kartu item sampah yang ditampilkan */
+    .game-item-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 36px 28px 28px;
+      width: 100%;
+      max-width: 680px;
+      margin-top: 16px;
+      text-align: center;
+    }
+    .game-item-emoji {
+      font-size: clamp(5rem, 15vw, 8rem);
+      line-height: 1;
+      animation: bounce-in 0.4s cubic-bezier(.36,.07,.19,.97);
+      display: block;
+    }
+    @keyframes bounce-in {
+      0%   { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+      60%  { transform: scale(1.1) rotate(4deg);  opacity: 1; }
+      100% { transform: scale(1)   rotate(0deg); }
+    }
+    .game-item-name {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 800;
+      margin-top: 12px;
+      color: var(--text);
+    }
+    .game-item-hint {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    /* Dua tombol pilihan */
+    .game-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .choice-btn {
+      padding: 18px 12px;
+      border: 3px solid transparent;
+      border-radius: var(--radius-lg);
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .choice-btn .choice-icon { font-size: 2rem; }
+    .choice-btn.organic-btn {
+      background: var(--green-pale);
+      border-color: var(--green-light);
+      color: var(--green-dark);
+    }
+    .choice-btn.inorganic-btn {
+      background: var(--sky-light);
+      border-color: #81d4fa;
+      color: #01579b;
+    }
+    .choice-btn:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .choice-btn.correct {
+      background: var(--green-main);
+      border-color: var(--green-dark);
+      color: var(--white);
+      animation: correct-pulse 0.4s ease;
+    }
+    .choice-btn.wrong {
+      background: var(--coral);
+      border-color: #c62828;
+      color: var(--white);
+      animation: shake 0.4s ease;
+    }
+    @keyframes correct-pulse {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25%      { transform: translateX(-8px); }
+      75%      { transform: translateX(8px); }
+    }
+
+    /* Feedback teks */
+    .game-feedback {
+      margin-top: 14px;
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .game-feedback.show { opacity: 1; }
+    .game-feedback.correct-msg { background: var(--green-pale); color: var(--green-dark); }
+    .game-feedback.wrong-msg   { background: var(--coral-light); color: #c62828; }
+
+    /* Progress bar soal game */
+    .game-progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e0e0e0;
+      border-radius: 50px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .game-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-main), var(--sky));
+      border-radius: 50px;
+      transition: width 0.4s ease;
+    }
+
+    /* ================================================================
+       ═══════════════════════════════════════════════════════════════
+       HALAMAN 4: KUIS
+       ═══════════════════════════════════════════════════════════════
+       ================================================================ */
+
+    /* Kartu per soal kuis */
+    .quiz-question-block {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      border-left: 5px solid var(--green-main);
+    }
+    .quiz-question-block.wrong-border { border-left-color: var(--coral); }
+    .quiz-question-block.right-border { border-left-color: var(--green-main); }
+
+    .quiz-q-number {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .quiz-q-text {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    /* Pilihan jawaban kuis */
+    .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 2.5px solid #e0e0e0;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.15s;
+      background: var(--white);
+    }
+    .quiz-option:hover { border-color: var(--green-main); background: var(--green-pale); }
+    .quiz-option input[type=radio] { accent-color: var(--green-main); width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* State setelah submit kuis */
+    .quiz-option.correct-ans { background: var(--green-pale); border-color: var(--green-main); color: var(--green-dark); }
+    .quiz-option.wrong-ans   { background: var(--coral-light); border-color: var(--coral); color: #c62828; }
+
+    .quiz-explanation {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: var(--sky-light);
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #01579b;
+      display: none;
+    }
+
+    /* ================================================================
+       ═══════════════════════════════════════════════════════════════
+       HALAMAN 5: HASIL
+       ═══════════════════════════════════════════════════════════════
+       ================================================================ */
+
+    .result-trophy {
+      font-size: clamp(5rem, 15vw, 9rem);
+      text-align: center;
+      animation: trophy-bounce 0.8s cubic-bezier(.36,.07,.19,.97) forwards;
+    }
+    @keyframes trophy-bounce {
+      0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+      70%  { transform: scale(1.15) rotate(5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0); }
+    }
+
+    .result-score-ring {
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+      box-shadow: 0 0 0 8px rgba(76,175,80,0.12), 0 0 0 16px rgba(76,175,80,0.06);
+    }
+    .result-score-ring .score-num {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .result-score-ring .score-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0.7;
+    }
+
+    /* Breakdown skor */
+    .score-breakdown {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .score-item {
+      background: var(--green-pale);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .score-item .s-val {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+    .score-item .s-lbl {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .result-message {
+      background: linear-gradient(135deg, var(--green-pale), var(--sky-light));
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-align: center;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    /* Riwayat skor tersimpan */
+    .history-section {
+      margin-top: 24px;
+      width: 100%;
+      max-width: 680px;
+    }
+    .history-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 160px;
+      overflow-y: auto;
+    }
+    .history-item {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      display: flex;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Tombol aksi hasil */
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    /* ============================================================
+       UTILITY
+       ============================================================ */
+    .mt-12  { margin-top: 12px; }
+    .mt-20  { margin-top: 20px; }
+    .mt-24  { margin-top: 24px; }
+    .text-center { text-align: center; }
+    .separator {
+      width: 60px; height: 4px;
+      background: linear-gradient(90deg, var(--green-main), var(--sky));
+      border-radius: 50px;
+      margin: 12px auto 20px;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 420px) {
+      .card { padding: 22px 16px; }
+      .game-choices { grid-template-columns: 1fr 1fr; }
+      .score-breakdown { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       PROGRESS BAR — menampilkan tahap belajar secara visual
+       ============================================================ -->
+  <div id="progress-bar-wrap"><div id="progress-bar"></div></div>
+
+  <!-- ================================================================
+       ═══════════════════════════════════════════════════════════════
+       HALAMAN 1: BERANDA
+       ═══════════════════════════════════════════════════════════════
+       ================================================================ -->
+  <section class="page active" id="page-home">
+
+    <!-- Ilustrasi Hero -->
+    <div class="hero-scene">🌍</div>
+    <div class="hero-deco">🌿 ♻️ 🌱</div>
+
+    <!-- Judul utama -->
+    <h1 class="home-tagline">Petualangan<br>Pahlawan Lingkungan</h1>
+    <p class="page-subtitle mt-12">Belajar Pilah Sampah dengan Benar 🗑️✨</p>
+
+    <!-- Fitur utama -->
+    <div class="home-features">
+      <div class="home-feature-pill">📚 Materi Seru</div>
+      <div class="home-feature-pill">🎮 Game Interaktif</div>
+      <div class="home-feature-pill">📝 Kuis Seru</div>
+      <div class="home-feature-pill">🏆 Raih Badges</div>
+    </div>
+
+    <!-- Kartu sambutan -->
+    <div class="card text-center">
+      <div style="font-size:2rem; margin-bottom:12px;">👋</div>
+      <h2 style="font-family:'Baloo 2',cursive; font-size:1.4rem; color:var(--green-dark); margin-bottom:8px;">
+        Halo, Pahlawan Cilik!
+      </h2>
+      <p style="color:var(--text-soft); font-size:0.95rem; line-height:1.65; margin-bottom:24px;">
+        Bumi membutuhkan bantuanmu! Yuk belajar cara memilah sampah organik dan anorganik
+        agar lingkungan kita tetap bersih dan sehat. 🌿
+      </p>
+      <button class="btn btn-primary" onclick="goTo('page-materi')">
+        🚀 Mulai Belajar
+      </button>
+    </div>
+
+    <!-- Kredit kelas -->
+    <p style="font-size:0.78rem; color:var(--text-soft); margin-top:24px; opacity:0.7;">
+      🏫 Untuk Siswa Kelas 4 SD &nbsp;|&nbsp; Tema Lingkungan Hidup
+    </p>
+  </section>
+
+
+  <!-- ================================================================
+       ═══════════════════════════════════════════════════════════════
+       HALAMAN 2: MATERI PEMBELAJARAN
+       ═══════════════════════════════════════════════════════════════
+       ================================================================ -->
+  <section class="page" id="page-materi">
+
+    <h1 class="page-title">📖 Materi Pembelajaran</h1>
+    <div class="separator"></div>
+    <p class="page-subtitle">Kenali dua jenis sampah di sekitar kita!</p>
+
+    <div class="card">
+
+      <!-- Grid dua jenis sampah -->
+      <div class="materi-grid">
+
+        <!-- Kotak Organik -->
+        <div class="materi-box organic">
+          <div class="materi-icon">🍃</div>
+          <h3>Sampah Organik</h3>
+          <p>
+            Sampah yang berasal dari makhluk hidup (tumbuhan dan hewan).
+            Sampah ini bisa <strong>membusuk</strong> secara alami dan
+            bisa dijadikan <strong>kompos</strong> atau pupuk.
+          </p>
+          <ul class="example-list">
+            <li>🍌 Kulit Pisang</li>
+            <li>🍂 Daun Kering</li>
+            <li>🍚 Sisa Nasi</li>
+            <li>🍎 Apel Busuk</li>
+            <li>🥕 Sisa Sayuran</li>
+            <li>☕ Ampas Kopi</li>
+          </ul>
+        </div>
+
+        <!-- Kotak Anorganik -->
+        <div class="materi-box inorganic">
+          <div class="materi-icon">♻️</div>
+          <h3>Sampah Anorganik</h3>
+          <p>
+            Sampah yang berasal dari bahan buatan manusia.
+            Sampah ini <strong>sulit atau tidak bisa</strong> membusuk,
+            namun bisa <strong>didaur ulang</strong>.
+          </p>
+          <ul class="example-list">
+            <li>🧴 Botol Plastik</li>
+            <li>🥫 Kaleng</li>
+            <li>📦 Kardus</li>
+            <li>🪟 Kaca</li>
+            <li>🥤 Sedotan</li>
+            <li>📄 Kertas Bekas</li>
+          </ul>
+        </div>
+      </div><!-- /materi-grid -->
+
+      <!-- Tips cara memilah -->
+      <div style="margin-top:20px; background:var(--earth-light); border-radius:var(--radius-lg); padding:18px 20px;">
+        <div class="section-title" style="color:var(--earth);">🗂️ Cara Memilah Sampah</div>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:0.9rem; color:var(--text-soft);">
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            <span style="font-size:1.4rem;">🟢</span>
+            <p><strong>Tempat Hijau</strong> → untuk sampah organik (daun, sisa makanan)</p>
+          </div>
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            <span style="font-size:1.4rem;">🔵</span>
+            <p><strong>Tempat Biru</strong> → untuk sampah anorganik (plastik, kaleng, kaca)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fakta Menarik -->
+      <div class="fun-fact">
+        <span class="icon">💡</span>
+        <p>
+          <strong>Tahukah Kamu?</strong> Plastik membutuhkan waktu <strong>400–1000 tahun</strong>
+          untuk terurai! Sedangkan kulit pisang hanya butuh <strong>2–5 minggu</strong> saja.
+          Itu sebabnya kita harus bijak memilah sampah! 🌍
+        </p>
+      </div>
+
+      <!-- Tombol lanjut -->
+      <div class="text-center mt-24">
+        <button class="btn btn-sky" onclick="startGame()">
+          🎮 Lanjut ke Game!
+        </button>
+      </div>
+
+    </div><!-- /card -->
+  </section>
+
+
+  <!-- ================================================================
+       ═══════════════════════════════════════════════════════════════
+       HALAMAN 3: GAME EDUKASI
+       ═══════════════════════════════════════════════════════════════
+       ================================================================ -->
+  <section class="page" id="page-game">
+
+    <h1 class="page-title">🎮 Game: Pilah Sampah!</h1>
+    <p class="page-subtitle">Tentukan jenis sampah yang muncul ⬇️</p>
+
+    <!-- Header skor -->
+    <div class="game-header">
+      <div>
+        <div style="font-size:0.75rem; font-weight:700; color:var(--text-soft); margin-bottom:2px;">SKOR GAME</div>
+        <div class="score-badge" id="game-score-display">⭐ 0</div>
+      </div>
+      <div class="text-center">
+        <div class="question-counter" id="game-counter">Soal 1 / 10</div>
+        <div class="game-progress-track" style="width:160px; margin-top:6px;">
+          <div class="game-progress-fill" id="game-progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kartu item sampah -->
+    <div class="game-item-card">
+      <span class="game-item-emoji" id="game-emoji">🍌</span>
+      <div class="game-item-name"  id="game-item-name">Kulit Pisang</div>
+      <div class="game-item-hint"  id="game-item-hint">Apakah ini organik atau anorganik?</div>
+
+      <!-- Progress bar mini -->
+      <div class="game-progress-track mt-12">
+        <div class="game-progress-fill" id="game-bar" style="width:0%"></div>
+      </div>
+
+      <!-- Dua tombol pilihan -->
+      <div class="game-choices">
+        <button class="choice-btn organic-btn" id="btn-organic" onclick="checkAnswer('organik')">
+          <span class="choice-icon">🍃</span>
+          <span>Organik</span>
+          <span style="font-size:0.75rem; opacity:0.7;">Bisa membusuk</span>
+        </button>
+        <button class="choice-btn inorganic-btn" id="btn-inorganic" onclick="checkAnswer('anorganik')">
+          <span class="choice-icon">♻️</span>
+          <span>Anorganik</span>
+          <span style="font-size:0.75rem; opacity:0.7;">Sulit membusuk</span>
+        </button>
+      </div>
+
+      <!-- Feedback teks -->
+      <div class="game-feedback" id="game-feedback"></div>
+    </div>
+
+  </section>
+
+
+  <!-- ================================================================
+       ═══════════════════════════════════════════════════════════════
+       HALAMAN 4: KUIS PILIHAN GANDA
+       ═══════════════════════════════════════════════════════════════
+       ================================================================ -->
+  <section class="page" id="page-quiz">
+
+    <h1 class="page-title">📝 Kuis Pengetahuan</h1>
+    <div class="separator"></div>
+    <p class="page-subtitle">5 soal pilihan ganda — pilih jawaban yang benar!</p>
+
+    <!-- Soal kuis akan di-generate secara dinamis di sini -->
+    <div id="quiz-container" style="width:100%; max-width:680px; margin-top:16px;"></div>
+
+    <!-- Tombol lihat hasil -->
+    <div class="text-center mt-24" style="width:100%; max-width:680px;">
+      <button class="btn btn-sun" onclick="submitQuiz()" id="submit-quiz-btn">
+        ✅ Lihat Hasil Kuis
+      </button>
+    </div>
+
+  </section>
+
+
+  <!-- ================================================================
+       ═══════════════════════════════════════════════════════════════
+       HALAMAN 5: HASIL AKHIR
+       ═══════════════════════════════════════════════════════════════
+       ================================================================ -->
+  <section class="page" id="page-result">
+
+    <h1 class="page-title">🎉 Hasil Akhirmu!</h1>
+    <div class="separator"></div>
+
+    <!-- Trophy / Badge utama -->
+    <div class="result-trophy" id="result-trophy">🏆</div>
+
+    <!-- Kartu skor -->
+    <div class="card text-center">
+
+      <div id="result-badge-label" style="font-family:'Baloo 2',cursive; font-size:1.3rem; font-weight:800; color:var(--green-dark); margin-bottom:12px;"></div>
+
+      <!-- Lingkaran skor -->
+      <div class="result-score-ring" id="result-ring" style="background:var(--green-pale);">
+        <span class="score-num" id="result-score-num">0</span>
+        <span class="score-label">NILAI AKHIR</span>
+      </div>
+
+      <!-- Breakdown skor game + kuis -->
+      <div class="score-breakdown">
+        <div class="score-item">
+          <div class="s-val" id="rd-game">0</div>
+          <div class="s-lbl">🎮 Skor Game</div>
+        </div>
+        <div class="score-item">
+          <div class="s-val" id="rd-quiz">0</div>
+          <div class="s-lbl">📝 Skor Kuis</div>
+        </div>
+      </div>
+
+      <!-- Pesan motivasi -->
+      <div class="result-message" id="result-message"></div>
+
+      <!-- Tombol aksi -->
+      <div class="result-actions">
+        <button class="btn btn-primary" onclick="goTo('page-home'); resetAll();">
+          🔄 Ulangi Pembelajaran
+        </button>
+        <button class="btn btn-outline btn-sm" onclick="goTo('page-quiz')">
+          📝 Ulangi Kuis
+        </button>
+      </div>
+    </div><!-- /card -->
+
+    <!-- Riwayat skor dari localStorage -->
+    <div class="history-section">
+      <div class="history-title">📊 Riwayat Skormu</div>
+      <div class="history-list" id="history-list"></div>
+    </div>
+
+  </section>
+
+
+  <!-- ================================================================
+       JAVASCRIPT — logika utama aplikasi
+       ================================================================ -->
+  <script>
+    /* ============================================================
+       NAVIGASI HALAMAN
+       Fungsi untuk berpindah antar halaman dan memperbarui progress bar.
+       ============================================================ */
+
+    // Urutan halaman untuk menghitung progress
+    const PAGE_ORDER = ['page-home', 'page-materi', 'page-game', 'page-quiz', 'page-result'];
+
+    function goTo(pageId) {
+      // Sembunyikan semua halaman
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      // Tampilkan halaman target
+      document.getElementById(pageId).classList.add('active');
+      // Update progress bar
+      const idx = PAGE_ORDER.indexOf(pageId);
+      const pct = ((idx) / (PAGE_ORDER.length - 1)) * 100;
+      document.getElementById('progress-bar').style.width = pct + '%';
+      // Scroll ke atas
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+
+    /* ============================================================
+       DATA: ITEM GAME
+       Setiap item memiliki nama, emoji, tipe, dan deskripsi singkat.
+       ============================================================ */
+    const GAME_ITEMS = [
+      { name: 'Kulit Pisang',    emoji: '🍌', type: 'organik',    hint: 'Sisa mengupas buah' },
+      { name: 'Daun Kering',     emoji: '🍂', type: 'organik',    hint: 'Jatuh dari pohon' },
+      { name: 'Sisa Nasi',       emoji: '🍚', type: 'organik',    hint: 'Sisa makanan pokok' },
+      { name: 'Apel Busuk',      emoji: '🍎', type: 'organik',    hint: 'Buah yang sudah rusak' },
+      { name: 'Botol Plastik',   emoji: '🧴', type: 'anorganik',  hint: 'Wadah minuman plastik' },
+      { name: 'Kaleng Minuman',  emoji: '🥫', type: 'anorganik',  hint: 'Terbuat dari logam' },
+      { name: 'Kardus',          emoji: '📦', type: 'anorganik',  hint: 'Kotak pengiriman paket' },
+      { name: 'Pecahan Kaca',    emoji: '🪟', type: 'anorganik',  hint: 'Material keras transparan' },
+      { name: 'Sedotan Plastik', emoji: '🥤', type: 'anorganik',  hint: 'Untuk minum jus/minuman' },
+      { name: 'Kertas Bekas',    emoji: '📄', type: 'anorganik',  hint: 'Bisa didaur ulang' },
+    ];
+
+    /* ============================================================
+       DATA: SOAL KUIS
+       5 soal pilihan ganda dengan jawaban dan penjelasannya.
+       ============================================================ */
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'Manakah contoh sampah ORGANIK di bawah ini?',
+        opts: ['Botol plastik', 'Kulit pisang', 'Kaleng minuman', 'Kaca'],
+        ans: 1,
+        exp: 'Kulit pisang berasal dari tumbuhan dan bisa membusuk secara alami, sehingga termasuk sampah organik.'
+      },
+      {
+        q: 'Sampah anorganik adalah sampah yang ...',
+        opts: [
+          'Berasal dari makhluk hidup dan mudah membusuk',
+          'Bisa dijadikan pupuk kompos',
+          'Berasal dari bahan buatan dan sulit membusuk',
+          'Hanya berasal dari tumbuhan saja'
+        ],
+        ans: 2,
+        exp: 'Sampah anorganik berasal dari bahan buatan manusia seperti plastik, kaca, dan logam yang sulit terurai secara alami.'
+      },
+      {
+        q: 'Tempat sampah berwarna HIJAU biasanya digunakan untuk ...',
+        opts: ['Sampah B3 (berbahaya)', 'Sampah anorganik', 'Sampah organik', 'Semua jenis sampah'],
+        ans: 2,
+        exp: 'Tempat sampah hijau umumnya digunakan untuk sampah organik seperti sisa makanan dan dedaunan.'
+      },
+      {
+        q: 'Plastik butuh berapa lama untuk terurai di alam?',
+        opts: ['2 – 5 minggu', '1 – 2 tahun', '400 – 1000 tahun', '10 – 20 tahun'],
+        ans: 2,
+        exp: 'Plastik sangat sulit terurai dan membutuhkan waktu 400 hingga 1000 tahun! Itulah mengapa kita harus mengurangi penggunaan plastik.'
+      },
+      {
+        q: 'Apa manfaat utama memilah sampah organik?',
+        opts: [
+          'Bisa dijual ke pabrik besi',
+          'Bisa dijadikan pupuk kompos yang menyuburkan tanah',
+          'Bisa dilebur menjadi botol baru',
+          'Bisa dijadikan bahan bangunan'
+        ],
+        ans: 1,
+        exp: 'Sampah organik seperti sisa makanan dan daun bisa diolah menjadi pupuk kompos yang sangat berguna untuk menyuburkan tanaman.'
+      },
+    ];
+
+
+    /* ============================================================
+       STATE APLIKASI — variabel global yang menyimpan status game
+       ============================================================ */
+    let gameItems     = [];   // item game yang sudah diacak
+    let gameIndex     = 0;    // soal game ke-berapa saat ini
+    let gameScore     = 0;    // skor game (dari 10)
+    let gameCorrect   = 0;    // jumlah benar di game
+    let quizScore     = 0;    // skor kuis (dari 100)
+    let isAnswering   = false; // mencegah double-klik
+
+
+    /* ============================================================
+       FUNGSI GAME — logika permainan pilah sampah
+       ============================================================ */
+
+    // Dipanggil saat tombol "Lanjut ke Game" diklik
+    function startGame() {
+      // Acak urutan item menggunakan Fisher-Yates shuffle
+      gameItems   = [...GAME_ITEMS].sort(() => Math.random() - 0.5);
+      gameIndex   = 0;
+      gameScore   = 0;
+      gameCorrect = 0;
+      isAnswering = false;
+      goTo('page-game');
+      showGameItem();
+    }
+
+    // Tampilkan item sampah saat ini
+    function showGameItem() {
+      const item = gameItems[gameIndex];
+
+      // Update konten kartu
+      document.getElementById('game-emoji').textContent     = item.emoji;
+      document.getElementById('game-item-name').textContent = item.name;
+      document.getElementById('game-item-hint').textContent = item.hint;
+
+      // Reset tombol pilihan ke tampilan awal
+      const btnOrg = document.getElementById('btn-organic');
+      const btnIno = document.getElementById('btn-inorganic');
+      btnOrg.className    = 'choice-btn organic-btn';
+      btnIno.className    = 'choice-btn inorganic-btn';
+      btnOrg.disabled     = false;
+      btnIno.disabled     = false;
+      isAnswering = false;
+
+      // Reset feedback
+      const fb = document.getElementById('game-feedback');
+      fb.className = 'game-feedback';
+      fb.textContent = '';
+
+      // Update counter dan progress bar
+      document.getElementById('game-counter').textContent       = `Soal ${gameIndex + 1} / ${gameItems.length}`;
+      const pct = (gameIndex / gameItems.length) * 100;
+      document.getElementById('game-bar').style.width           = pct + '%';
+      document.getElementById('game-progress-fill').style.width = pct + '%';
+
+      // Update skor display
+      document.getElementById('game-score-display').textContent = `⭐ ${gameScore}`;
+    }
+
+    // Dipanggil saat siswa memilih Organik atau Anorganik
+    function checkAnswer(pilihan) {
+      if (isAnswering) return;
+      isAnswering = true;
+
+      const item    = gameItems[gameIndex];
+      const benar   = (pilihan === item.type);
+      const btnOrg  = document.getElementById('btn-organic');
+      const btnIno  = document.getElementById('btn-inorganic');
+      const fb      = document.getElementById('game-feedback');
+
+      // Nonaktifkan kedua tombol agar tidak bisa diklik lagi
+      btnOrg.disabled = true;
+      btnIno.disabled = true;
+
+      if (benar) {
+        // Jawaban benar
+        gameScore   += 10;
+        gameCorrect += 1;
+        document.getElementById('game-score-display').textContent = `⭐ ${gameScore}`;
+
+        // Tandai tombol yang dipilih sebagai benar
+        if (pilihan === 'organik')    btnOrg.classList.add('correct');
+        else                          btnIno.classList.add('correct');
+
+        fb.textContent = '✅ Hebat! Jawaban kamu benar!';
+        fb.className   = 'game-feedback show correct-msg';
+      } else {
+        // Jawaban salah
+        if (pilihan === 'organik')    btnOrg.classList.add('wrong');
+        else                          btnIno.classList.add('wrong');
+
+        // Tampilkan jawaban yang benar
+        if (item.type === 'organik')  btnOrg.classList.add('correct');
+        else                          btnIno.classList.add('correct');
+
+        fb.textContent = `❌ Coba Lagi! ${item.name} adalah sampah ${item.type}.`;
+        fb.className   = 'game-feedback show wrong-msg';
+      }
+
+      // Lanjut ke soal berikutnya setelah 1.5 detik
+      setTimeout(() => {
+        gameIndex++;
+        if (gameIndex < gameItems.length) {
+          showGameItem();
+        } else {
+          // Game selesai → pindah ke kuis
+          buildQuiz();
+          goTo('page-quiz');
+        }
+      }, 1500);
+    }
+
+
+    /* ============================================================
+       FUNGSI KUIS — membuat soal pilihan ganda secara dinamis
+       ============================================================ */
+
+    // Dipanggil setelah game selesai untuk membangun halaman kuis
+    function buildQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = ''; // Kosongkan dulu
+
+      QUIZ_QUESTIONS.forEach((soal, i) => {
+        const block = document.createElement('div');
+        block.className = 'quiz-question-block';
+        block.id        = `q-block-${i}`;
+
+        // Nomor soal
+        const num = document.createElement('div');
+        num.className   = 'quiz-q-number';
+        num.textContent = `Soal ${i + 1}`;
+
+        // Teks pertanyaan
+        const qt = document.createElement('div');
+        qt.className   = 'quiz-q-text';
+        qt.textContent = soal.q;
+
+        // Pilihan jawaban
+        const opts = document.createElement('div');
+        opts.className = 'quiz-options';
+
+        soal.opts.forEach((opt, j) => {
+          const label = document.createElement('label');
+          label.className = 'quiz-option';
+          label.id        = `q${i}-opt${j}`;
+
+          const radio = document.createElement('input');
+          radio.type  = 'radio';
+          radio.name  = `q${i}`;
+          radio.value = j;
+
+          label.appendChild(radio);
+          label.appendChild(document.createTextNode(opt));
+          opts.appendChild(label);
+        });
+
+        // Penjelasan (tersembunyi, muncul setelah submit)
+        const exp = document.createElement('div');
+        exp.className   = 'quiz-explanation';
+        exp.id          = `q-exp-${i}`;
+        exp.textContent = '💡 ' + soal.exp;
+
+        block.append(num, qt, opts, exp);
+        container.appendChild(block);
+      });
+
+      // Reset tombol submit
+      const btn = document.getElementById('submit-quiz-btn');
+      btn.disabled    = false;
+      btn.textContent = '✅ Lihat Hasil Kuis';
+    }
+
+    // Dipanggil saat tombol "Lihat Hasil Kuis" diklik
+    function submitQuiz() {
+      let correct = 0;
+
+      QUIZ_QUESTIONS.forEach((soal, i) => {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        const block    = document.getElementById(`q-block-${i}`);
+        const expBox   = document.getElementById(`q-exp-${i}`);
+
+        // Tampilkan penjelasan
+        expBox.style.display = 'block';
+
+        if (selected) {
+          const jawaban = parseInt(selected.value);
+
+          // Tandai pilihan benar dengan warna hijau
+          document.getElementById(`q${i}-opt${soal.ans}`).classList.add('correct-ans');
+
+          if (jawaban === soal.ans) {
+            correct++;
+            block.classList.add('right-border');
+          } else {
+            // Tandai pilihan salah dengan warna merah
+            document.getElementById(`q${i}-opt${jawaban}`).classList.add('wrong-ans');
+            block.classList.add('wrong-border');
+          }
+        } else {
+          // Tidak menjawab → tandai jawaban benar
+          document.getElementById(`q${i}-opt${soal.ans}`).classList.add('correct-ans');
+          block.classList.add('wrong-border');
+        }
+
+        // Nonaktifkan semua radio setelah submit
+        document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.disabled = true);
+      });
+
+      // Hitung skor kuis (dari 100)
+      quizScore = Math.round((correct / QUIZ_QUESTIONS.length) * 100);
+
+      // Nonaktifkan tombol submit
+      const btn     = document.getElementById('submit-quiz-btn');
+      btn.disabled  = true;
+      btn.textContent = `Selesai! Benar ${correct}/${QUIZ_QUESTIONS.length}`;
+
+      // Tampilkan halaman hasil setelah jeda singkat
+      setTimeout(() => showResult(), 1200);
+    }
+
+
+    /* ============================================================
+       FUNGSI HASIL — menampilkan skor akhir dan badge
+       ============================================================ */
+
+    function showResult() {
+      // Hitung nilai akhir (rata-rata game + kuis)
+      const nilaiAkhir = Math.round((gameScore + quizScore) / 2);
+
+      // Tentukan badge berdasarkan nilai
+      let badge, pesan, ringColor;
+      if (nilaiAkhir >= 90) {
+        badge     = '🏆';
+        pesan     = 'Luar biasa! Kamu adalah Pahlawan Lingkungan sejati! Terus jaga kebersihan bumi kita ya! 🌍✨';
+        ringColor = 'linear-gradient(135deg, #ffca28, #ff8f00)';
+        document.getElementById('result-badge-label').textContent = 'Pahlawan Lingkungan!';
+      } else if (nilaiAkhir >= 70) {
+        badge     = '🌱';
+        pesan     = 'Bagus sekali! Kamu sudah menjadi Sahabat Bumi yang baik. Terus belajar dan tingkatkan pemahamanmu! 🌿';
+        ringColor = 'linear-gradient(135deg, #4caf50, #2d7a3a)';
+        document.getElementById('result-badge-label').textContent = 'Sahabat Bumi!';
+      } else {
+        badge     = '📚';
+        pesan     = 'Semangat! Kamu bisa lebih baik lagi. Yuk ulangi materi dan coba lagi! Kamu pasti bisa! 💪';
+        ringColor = 'linear-gradient(135deg, #7e57c2, #4527a0)';
+        document.getElementById('result-badge-label').textContent = 'Yuk Belajar Lagi!';
+      }
+
+      // Isi konten hasil
+      document.getElementById('result-trophy').textContent   = badge;
+      document.getElementById('result-score-num').textContent = nilaiAkhir;
+      document.getElementById('result-ring').style.background = ringColor;
+      document.getElementById('result-ring').querySelector('.score-num').style.color = '#fff';
+      document.getElementById('result-ring').querySelector('.score-label').style.color = 'rgba(255,255,255,0.8)';
+      document.getElementById('result-message').textContent  = pesan;
+      document.getElementById('rd-game').textContent         = gameScore;
+      document.getElementById('rd-quiz').textContent         = quizScore;
+
+      // Simpan skor ke localStorage
+      saveScore(nilaiAkhir, badge);
+
+      // Tampilkan riwayat skor
+      renderHistory();
+
+      goTo('page-result');
+    }
+
+
+    /* ============================================================
+       LOCAL STORAGE — menyimpan dan menampilkan riwayat skor
+       ============================================================ */
+
+    const STORAGE_KEY = 'pahlawan_lingkungan_scores';
+
+    // Simpan skor baru ke localStorage
+    function saveScore(nilai, badge) {
+      const now     = new Date();
+      const tanggal = now.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' });
+      const waktu   = now.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
+
+      let riwayat = [];
+      try { riwayat = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch(e) {}
+
+      // Tambah ke depan array (terbaru di atas)
+      riwayat.unshift({ nilai, badge, tanggal, waktu });
+
+      // Simpan maksimal 10 riwayat
+      if (riwayat.length > 10) riwayat.pop();
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(riwayat));
+    }
+
+    // Tampilkan daftar riwayat skor
+    function renderHistory() {
+      const container = document.getElementById('history-list');
+      let riwayat = [];
+      try { riwayat = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch(e) {}
+
+      if (riwayat.length === 0) {
+        container.innerHTML = '<div class="history-item">Belum ada riwayat skor.</div>';
+        return;
+      }
+
+      container.innerHTML = riwayat.map((r, i) => `
+        <div class="history-item">
+          <span>${r.badge} Percobaan ke-${riwayat.length - i} &nbsp;·&nbsp; ${r.tanggal} ${r.waktu}</span>
+          <strong style="color:var(--green-dark)">${r.nilai}</strong>
+        </div>
+      `).join('');
+    }
+
+
+    /* ============================================================
+       RESET — mengulang semua dari awal
+       ============================================================ */
+    function resetAll() {
+      gameItems   = [];
+      gameIndex   = 0;
+      gameScore   = 0;
+      gameCorrect = 0;
+      quizScore   = 0;
+      isAnswering = false;
+    }
+
+  </script>
+</body>
+</html>
